@@ -90,19 +90,19 @@ section[id]{scroll-margin-top:92px}
 .btn:hover{background:#fff;color:#B50E15}
 .btn-solid{background:#fff;color:#B50E15}
 .btn-solid:hover{background:#121212;border-color:#121212;color:#fff}
-.osbtns{display:flex;gap:12px;flex-wrap:wrap}
+.osbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn-os{display:inline-flex;align-items:center;gap:10px}
 .btn-os svg{width:24px;height:24px;flex:none}
 .btn small{display:block;font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.1em;margin-top:3px;opacity:.9}
 .btn-card{margin-top:14px;background:var(--red);border-color:var(--red);color:#fff;font-size:16px;padding:11px 22px}
 .btn-card:hover{background:#121212;border-color:#121212}
-.cta .howto{flex-basis:100%;margin:2px 0 0;font-family:var(--body);font-weight:500;font-size:16px;letter-spacing:0;line-height:1.45;color:#fff;max-width:62ch}
+.cta .howto{margin:2px auto 0;text-align:center;font-family:var(--body);font-weight:500;font-size:16px;letter-spacing:0;line-height:1.45;color:#fff;max-width:62ch}
 .btn.pending{border-style:dashed;opacity:.8;cursor:not-allowed;pointer-events:none}
 @media (max-width:900px){.hero{padding-block:64px 72px}.hero::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.2}}
 
 /* red band */
 .cta{background:var(--red);color:#fff}
-.cta .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-block:26px}
+.cta .wrap{display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;text-align:center;padding-block:26px}
 .cta p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(22px,3.2vw,30px);letter-spacing:.03em;line-height:1.15}
 .cta .btn:hover{background:#fff;color:#B50E15}
 
@@ -298,7 +298,7 @@ footer .brand span{font-size:21px}
   <section class="sec" id="faq">
     <div class="wrap">
       <h2>FAQ</h2>
-      <p class="sub">Quick answers to the questions that come up every week. <span class="chip">Draft answers</span></p>
+      <p class="sub">Quick answers to some of the questions that have come up in the past.</p>
       <div class="faq">
         <details open><summary>How do I find my child's game?</summary><p>Go to Schedules, choose your grade and division, then pick your team. Every game shows with the date, time, gym and a Directions button.</p></details>
         <details><summary>What if a game is moved or cancelled?</summary><p>Your coaches should check in and update your teams as announcements are made. But you can check here to see the latest updates as we are able to make them.</p></details>
