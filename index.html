@@ -90,6 +90,9 @@ section[id]{scroll-margin-top:92px}
 .btn:hover{background:#fff;color:#B50E15}
 .btn-solid{background:#fff;color:#B50E15}
 .btn-solid:hover{background:#121212;border-color:#121212;color:#fff}
+.osbtns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-os{display:inline-flex;align-items:center;gap:10px}
+.btn-os svg{width:24px;height:24px;flex:none}
 .btn small{display:block;font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.1em;margin-top:3px;opacity:.9}
 .btn-card{margin-top:14px;background:var(--red);border-color:var(--red);color:#fff;font-size:16px;padding:11px 22px}
 .btn-card:hover{background:#121212;border-color:#121212}
@@ -237,7 +240,7 @@ footer .brand span{font-size:21px}
   <div class="cta">
     <div class="wrap">
       <p>Download this to your phone as an App to check quick!</p>
-      <button type="button" class="btn" id="installbtn">Download</button>
+      <div class="osbtns"><button type="button" class="btn btn-os" id="btnAndroid"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18a9 9 0 0 1 18 0z"/><path d="M7.2 8 5.4 4.6M16.8 8l1.8-3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/><circle cx="8.6" cy="14" r="1.2" fill="var(--red)"/><circle cx="15.4" cy="14" r="1.2" fill="var(--red)"/></svg>Android</button><button type="button" class="btn btn-os" id="btnApple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>iPhone / iPad</button></div>
       <p class="howto" id="installhelp" hidden></p>
     </div>
   </div>
@@ -679,21 +682,22 @@ footer .brand span{font-size:21px}
 </script>
 <script>
 (function(){
-  var btn=document.getElementById("installbtn"),help=document.getElementById("installhelp"),band=btn&&btn.closest(".cta"),dp=null;
-  if(!btn)return;
+  var bA=document.getElementById("btnAndroid"),bI=document.getElementById("btnApple"),help=document.getElementById("installhelp"),band=bA&&bA.closest(".cta"),dp=null;
+  if(!bA)return;
   var standalone=false;try{standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}catch(e){}
   if(standalone){band.hidden=true;return}
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
   window.addEventListener("appinstalled",function(){band.hidden=true});
-  var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  var inapp=/FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua);
-  btn.addEventListener("click",function(){
-    if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
-    var t;
-    if(inapp)t="This browser can\u2019t install apps. Open this page in Safari (iPhone) or Chrome (Android), then tap Download again.";
-    else if(ios)t="On iPhone: tap the Share button (square with an arrow) at the bottom of Safari, then tap \u201cAdd to Home Screen.\u201d";
-    else t="Open your browser menu (\u22ee or \u2026) and choose \u201cInstall app\u201d or \u201cAdd to Home screen.\u201d";
-    help.textContent=t;help.hidden=false;
+  function say(t){help.textContent=t;help.hidden=false}
+  /* Android / Chrome: the browser's own install prompt */
+  bA.addEventListener("click",function(){
+    if(dp){var p=dp;dp=null;p.prompt();return}
+    say("Open your browser menu (\u22ee) and tap \u201cInstall app\u201d or \u201cAdd to Home screen.\u201d If you don\u2019t see it, open this page in Chrome first.");
+  });
+  /* iPhone / iPad: Apple has no install command, so open the Share sheet, which holds \u201cAdd to Home Screen\u201d */
+  bI.addEventListener("click",function(){
+    say("Tap \u201cAdd to Home Screen\u201d in the Share menu (scroll down if you don\u2019t see it), then tap Add. Using Safari works best.");
+    try{if(navigator.share)navigator.share({title:"Clinton Youth Basketball Club",url:location.href.split("#")[0]}).catch(function(){})}catch(e){}
   });
   if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
 })();
