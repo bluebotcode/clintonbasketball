@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinton Youth Basketball</title>
+<meta name="claude:search" content="One-page site for a youth basketball league in Clinton, Oklahoma. Visitors pick a grade division and team to see game dates, times, gyms and directions, then read updates, rules and FAQs. Bold red and black sports-news look with a black top bar, angled red hero and a sticky menu that jumps to sections. Also called a league schedule site or youth sports schedule page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: sports-news look. Red + near-black, sharp corners, angled red panel over a full-width hero photo.
+   Display = Roboto Condensed, body = Roboto. Sections alternate light / black / red.
+   Layout: top alert bar > sticky black nav with badge > hero (centered) > red band > Updates > Schedules > Gyms > Rules > FAQ > Contact. */
+:root{
+  --red:#DE1F26; --red-text:#C4151C; --on-red:#fff;
+  --bg:#F3F2F2; --surface:#fff; --surface-2:#EAE7E7; --ink:#121212; --muted:#5B5859; --line:#DAD5D5;
+  --black:#121212; --bar:var(--red);
+  --display:"Roboto Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --red:#E8262D; --red-text:#FF6A70; --bg:#101012; --surface:#1A1A1D; --surface-2:#232327; --ink:#F4F2F2; --muted:#B6B0B2; --line:#34333A; --black:#050506; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --red:#E8262D; --red-text:#FF6A70; --bg:#101012; --surface:#1A1A1D; --surface-2:#232327; --ink:#F4F2F2; --muted:#B6B0B2; --line:#34333A; --black:#050506; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+a{color:var(--red-text)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--red)}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+section[id]{scroll-margin-top:92px}
+
+/* top alert bar */
+.topbar{background:var(--red);color:#fff;font-size:15px;font-weight:500}
+.topbar .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:46px;padding-block:6px}
+.topbar .msg{display:flex;gap:12px;align-items:center;min-width:0}
+.topbar .tag{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;background:#121212;color:#fff;padding:2px 10px}
+.topbar .season{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;white-space:nowrap}
+@media (max-width:760px){.topbar .season{display:none}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:var(--black);color:#fff;border-bottom:4px solid var(--red)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:0}
+.brand svg{width:50px;height:50px;flex:none}
+.brand span{display:flex;flex-direction:column;font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:.05em;font-size:25px}
+.brand span i{font-style:normal;white-space:nowrap}
+.menu{display:flex;gap:0;list-style:none;margin:0;padding:0}
+.menu a{display:block;color:#fff;text-decoration:none;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px}
+.menu a:hover{background:var(--red)}
+.burger{display:none;background:var(--red);border:0;color:#fff;font:700 16px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+@media (max-width:900px){
+  .nav .wrap{height:66px}
+  .brand{gap:10px}
+  .brand svg{width:40px;height:40px}
+  .brand span{font-size:17px}
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--black);padding:6px max(16px,env(safe-area-inset-left,0px)) 14px;border-bottom:4px solid var(--red)}
+  .menu.open{display:flex}
+  .menu a{font-size:22px;padding:14px 4px;border-bottom:1px solid #2a2a2e;margin:0}
+  .menu a:hover{background:transparent;color:#ff6a70}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:#0c0c0e;padding-block:96px 100px}
+.hero-bg{position:absolute;inset:0;z-index:0;background:url(hero.jpg) center/cover no-repeat,linear-gradient(135deg,#34343a,#0c0c0e)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:var(--red);opacity:.34;clip-path:polygon(0 0,90% 0,64% 100%,0 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,10,.66),rgba(8,8,10,.58) 50%,rgba(8,8,10,.72))}
+.hero .wrap{position:relative;z-index:3;text-align:center}
+.dateline{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:17px;margin:0 0 14px;color:#fff}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(46px,9vw,96px);line-height:.95;letter-spacing:.03em;margin:0 auto 14px;text-wrap:balance;text-shadow:0 3px 18px rgba(0,0,0,.5)}
+.hero .lede{font-family:var(--display);font-weight:300;font-size:clamp(24px,3.6vw,36px);line-height:1.15;margin:0 0 8px}
+.hero .sublede{margin:0 auto 30px;max-width:34em;font-size:18px;color:#fff1f2}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:18px;text-decoration:none;padding:15px 30px;border:3px solid #fff;color:#fff;background:transparent;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:#fff;color:#B50E15}
+.btn-solid{background:#fff;color:#B50E15}
+.btn-solid:hover{background:#121212;border-color:#121212;color:#fff}
+.btn.pending{border-style:dashed;opacity:.8;cursor:not-allowed;pointer-events:none}
+@media (max-width:900px){.hero{padding-block:64px 72px}.hero::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.2}}
+
+/* red band */
+.cta{background:var(--red);color:#fff}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-block:26px}
+.cta p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(22px,3.2vw,30px);letter-spacing:.03em;line-height:1.15}
+.cta .btn:hover{background:#fff;color:#B50E15}
+
+/* sections */
+.sec{padding-block:76px}
+.sec.dark{--surface:#1E1E21;--surface-2:#28282C;--ink:#fff;--muted:#C4BFC1;--line:#3A3A40;--red-text:#FF6A70;background:#151515;color:#fff}
+.sec.redsec{--bar:#fff;--ink:#fff;--muted:#fff;background:var(--red);color:#fff}
+.sec h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:.04em;margin:0 0 8px;padding-left:16px;border-left:10px solid var(--bar);text-wrap:balance}
+.sec .sub{color:var(--muted);margin:14px 0 30px;max-width:46em}
+.redsec .sub{opacity:.92}
+.chip{display:inline-block;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border:2px solid currentColor;padding:0 8px;vertical-align:middle;line-height:1.5}
+.sub .chip{color:var(--red-text)}
+.redsec .sub .chip{color:#fff}
+
+/* updates + generic cards */
+.updates{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.contact{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:start}
+.contact .stack{display:grid;gap:20px}
+.contact .org{margin:0 0 12px;line-height:1.5}.contact .org:last-child{margin:0}.contact .org a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.contact .org a:hover{color:#fff}
+.formcard{background:#fff;color:#121212;border-top:6px solid var(--red);padding:20px 22px;min-height:320px}
+.formcard h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:25px;line-height:1.05;margin:0 0 12px;letter-spacing:.03em}
+.formcard .ph{margin:0;color:#5B5859;font-style:italic}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--red);padding:20px 22px}
+.card h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:25px;line-height:1.05;margin:8px 0 10px;letter-spacing:.03em}
+.card p{margin:0 0 4px;color:var(--muted)}
+.date{font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;color:var(--red-text)}
+.contact .ph{font-style:italic}
+
+/* schedules */
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--surface);border-left:10px solid var(--red);padding:22px;margin-bottom:22px}
+.picker label{display:block;font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:15px;margin-bottom:6px}
+.picker select{width:100%;font:500 18px var(--body);padding:13px 42px 13px 14px;border:2px solid var(--ink);border-radius:0;background-color:var(--surface);color:var(--ink);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;background-size:7px 7px;background-repeat:no-repeat}
+.picker select:disabled{opacity:.5}
+@media (max-width:620px){.picker{grid-template-columns:1fr}}
+.notice{background:var(--surface-2);border-left:5px solid var(--red);padding:10px 14px;font-size:15px;color:var(--muted);margin:0 0 20px}
+.notice .chip{color:var(--red-text)}
+.day{margin:32px 0 12px;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:26px}
+.games{display:grid;gap:12px}
+.game{display:grid;grid-template-columns:158px 1fr auto;align-items:stretch;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.time{display:flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--red);color:#fff;padding:18px 10px;font-family:var(--display);font-weight:700;font-size:34px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.game>div:nth-child(2){padding:16px 20px;align-self:center}
+.vs{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:27px;line-height:1.05;letter-spacing:.03em}
+.vs i{font-style:normal;color:var(--red-text);padding:0 8px;font-size:19px}
+.where{color:var(--muted);font-size:15px;margin-top:4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-self:center;padding:14px 20px 14px 0}
+.acts a{font-family:var(--display);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:15px;text-decoration:none;padding:9px 14px;border:2px solid var(--red);color:var(--red-text);white-space:nowrap}
+.acts a:hover{background:var(--red);color:#fff}
+.acts a.main{background:var(--red);color:#fff}
+.acts a.main:hover{background:transparent;color:var(--red-text)}
+.acts a.off{opacity:.5;border-style:dashed;pointer-events:none}
+.soon{background:var(--surface);border:2px dashed var(--line);padding:26px 24px;color:var(--muted);font-size:18px}
+.soon b{color:var(--ink)}
+.soon .arrow{display:inline-block;font-family:var(--display);font-weight:700;font-size:30px;line-height:1;color:var(--red-text);margin-right:10px;vertical-align:-3px}
+.tourney{margin-top:30px;background:var(--red);color:#fff;padding:18px 22px;font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.05em;text-transform:uppercase}
+.tourney span{display:block;font-family:var(--body);font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;color:#fff1f2;margin-top:2px}
+@media (max-width:700px){
+  .game{grid-template-columns:1fr}
+  .time{justify-content:flex-start;padding:12px 20px;font-size:30px}
+  .game>div:nth-child(2){padding:14px 20px 8px}
+  .acts{padding:6px 20px 18px}
+}
+
+/* gyms */
+.gyms{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.gym{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--red);padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.gym h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:27px;margin:0;letter-spacing:.03em;line-height:1.05}
+.gym .addr{margin:0;color:var(--muted)}
+.gym .chip{color:var(--red-text);font-size:12px}
+.gym .acts{margin-top:auto;padding:12px 0 0}
+
+/* rules + forms */
+.btnrow{display:flex;flex-wrap:wrap;gap:16px}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:840px}
+details{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--red)}
+summary{cursor:pointer;list-style:none;padding:17px 56px 17px 20px;font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:.03em;text-transform:uppercase;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:32px;color:var(--red-text);line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0;padding:0 20px 20px;color:var(--muted)}
+
+/* footer */
+footer{background:var(--black);color:#cfcaca;border-top:6px solid var(--red);padding-block:34px 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer .brand span{font-size:21px}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="alertbar" role="status">
+  <div class="wrap">
+    <div class="msg"><span class="tag">Sample alert</span><span>Urgent changes show in this bar, like "Saturday games moved to Washington Gym."</span></div>
+    <span class="season">Clinton, OK · Winter League 2027</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Clinton Youth Basketball Club, Clinton, OK. Top of page">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#DE1F26" stroke="#fff" stroke-width="2"/><path d="M20 2v36M2 20h36M6.5 7.5c7 6 7 19 0 25M33.5 7.5c-7 6-7 19 0 25" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+      <span><i>Clinton Youth</i><i>Basketball Club</i></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Sections">
+      <ul class="menu" id="menu">
+        <li><a href="#updates">Updates</a></li>
+        <li><a href="#schedules">Schedules</a></li>
+        <li><a href="#gyms">Gyms</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <!-- Forms hidden until next season: <li><a href="#forms">Forms</a></li> -->
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-bg" id="heroimg" aria-hidden="true"></div><!-- full-width hero photo goes here (background-image) -->
+    <div class="wrap">
+      <p class="dateline">Games Jan 9 – Feb 13 · Tournament Feb 20–21</p>
+      <h1>2027 Winter League</h1>
+      <p class="lede">Boys &amp; girls · 3rd through 6th grade</p>
+      <p class="sublede">Find your team's games, gyms and directions in a few taps.</p>
+      <div class="btns">
+        <a class="btn" href="#schedules">Find my team's schedule</a>
+        <a class="btn btn-solid" href="#updates">Latest updates</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="wrap">
+      <p>Schedule change? It shows up here first.</p>
+      <a class="btn" href="#updates">See updates</a>
+    </div>
+  </div>
+
+  <section class="sec" id="updates">
+    <div class="wrap">
+      <h2>Updates</h2>
+      <p class="sub">Newest first. Schedule changes, weather closings and reminders all land here. <span class="chip">Sample posts</span></p>
+      <div class="updates">
+        <article class="card"><span class="date">Sample · Dec 23</span><h3>Schedules are going up</h3><p>Pick your grade and team in the Schedules section to see every game, with the gym and directions.</p></article>
+        <article class="card"><span class="date">Sample · Dec 23</span><h3>Check here before you drive</h3><p>If a game moves or a gym closes, it shows in the black bar at the top of the page and in a post here.</p></article>
+        <article class="card"><span class="date">Sample · Dec 23</span><h3>Tournament Feb 20–21</h3><p>Brackets, times and gyms will be posted here as soon as the organizers publish them.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="schedules">
+    <div class="wrap">
+      <h2>Schedules</h2>
+      <p class="sub">Choose your grade, then your team. Your games show up by date.</p>
+      <div class="picker">
+        <div><label for="division">Grade &amp; division</label><select id="division"></select></div>
+        <div><label for="team">Team</label><select id="team"></select></div>
+      </div>
+      <p class="notice"><span class="chip">Draft</span> Only the 3rd grade girls Hydro games are loaded in this preview. The full league schedule goes in next.</p>
+      <div id="results" aria-live="polite"></div>
+      <div class="tourney">Tournament · Feb 20–21<span>Times and gyms will be posted here once the organizers publish them.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="gyms">
+    <div class="wrap">
+      <h2>Gyms</h2>
+      <p class="sub">Tap Directions to open your phone's maps app.</p>
+      <div class="gyms" id="gymlist"></div>
+    </div>
+  </section>
+
+  <section class="sec redsec" id="rules">
+    <div class="wrap">
+      <h2>Rules</h2>
+      <p class="sub">Each button opens the official rules as a PDF in a new tab. <span class="chip">Links pending</span></p>
+      <div class="btnrow" id="rulebtns"></div>
+    </div>
+  </section>
+
+  <!-- Forms section hidden for now (registration deadline passed). Remove "hidden" and restore the menu link next season. -->
+  <section class="sec" id="forms" hidden>
+    <div class="wrap">
+      <h2>Forms</h2>
+      <p class="sub">League forms and documents, each opening in a new tab. <span class="chip">Links pending</span></p>
+      <div class="btnrow" id="formbtns"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <p class="sub">Quick answers to the questions that come up every week. <span class="chip">Draft answers</span></p>
+      <div class="faq">
+        <details open><summary>How do I find my child's game?</summary><p>Go to Schedules, choose your grade and division, then pick your team. Every game shows with the date, time, gym and a Directions button.</p></details>
+        <details><summary>What if a game is moved or cancelled?</summary><p>Your coaches should check in and update your teams as announcements are made. But you can check here to see the latest updates as we are able to make them.</p></details>
+        <details><summary>What ball do 3rd graders use?</summary><p>3rd grade plays with a junior ball (27.5).</p></details>
+        <details><summary>Can 3rd graders press full court?</summary><p>No. There is no full-court press in 3rd grade, and the 5-second lane rule applies.</p></details>
+        <details><summary>What are the mercy and running-clock rules?</summary><p>In 3rd grade, a 10-point lead ends the game under the mercy rule, and a 15-point lead runs the clock. See the full rules PDF for your division.</p></details>
+        <details><summary>Who do I contact with a question?</summary><p>Use the details in the Contact section below.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">Questions about schedules, gyms or registration.</p>
+      <div class="contact">
+        <div class="stack">
+          <article class="card"><h3>League organizers</h3><p class="org"><strong>Chris &amp; Jennifer Pearson</strong><br>Clinton Youth Basketball Club</p><p class="org"><a href="mailto:clintonyouthbasketballclub@gmail.com">clintonyouthbasketballclub@gmail.com</a></p></article>
+          <article class="card"><h3>Game-day changes</h3><p>Check the bar at the top of this page and Updates. They are the first place changes appear.</p></article>
+        </div>
+        <div class="formcard">
+          <h3>Send us a message</h3>
+          <div id="formhold"><script type="text/javascript" src="https://form.jotform.com/jsform/263567735170059"></script></div>
+          <p class="ph" id="formph">The contact form appears here on the live site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#DE1F26" stroke="#fff" stroke-width="2"/><path d="M20 2v36M2 20h36M6.5 7.5c7 6 7 19 0 25M33.5 7.5c-7 6-7 19 0 25" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+      <span><i>Clinton Youth</i><i>Basketball Club</i></span>
+    </a>
+    <span>© 2027 Clinton Youth Basketball Club · Clinton, OK. Schedules are subject to change.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- DATA (the only part that changes week to week) ---------- */
+  var DIVISIONS=[
+    {id:"3G",name:"3rd Grade Girls"},{id:"3B",name:"3rd Grade Boys"},
+    {id:"4G",name:"4th Grade Girls"},{id:"4B",name:"4th Grade Boys"},
+    {id:"5G",name:"5th Grade Girls"},{id:"5B",name:"5th Grade Boys"},
+    {id:"6G",name:"6th Grade Girls"},{id:"6B",name:"6th Grade Boys"}
+  ];
+  var TEAMS={"3G":["Hydro","Hobart","Merritt Morse","Canute Walters","Canute Weeks","Arapaho-Butler","Mountain View-Gotebo"]};
+  var LOC={
+    WASH:{name:"Washington Gym",addr:"601 N 13th St, Clinton, OK 73601"},
+    SW:{name:"Southwest Gym",addr:"1903 Opal Ave, Clinton, OK 73601"},
+    OLDMS:{name:"Old Middle School Gym",addr:"1001 Orient Ave, Clinton, OK 73601"},
+    NEWMS:{name:"New Middle School Gym",addr:"2100 Jaycee Ln, Clinton, OK 73601"},
+    WOCS:{name:"WOCS Gym",note:"Western Oklahoma Christian School",addr:"22381 E 1070 Rd, Clinton, OK 73601"},
+    PG:{name:"Practice Gym",addr:"2102 Corbin Ln, Clinton, OK 73601"}
+  };
+  var GAMES=[
+    {div:"3G",date:"2027-01-16",time:"15:00",a:"Hydro",b:"Hobart",loc:"OLDMS"},
+    {div:"3G",date:"2027-01-16",time:"18:00",a:"Merritt Morse",b:"Hydro",loc:"OLDMS"},
+    {div:"3G",date:"2027-01-30",time:"10:00",a:"Hydro",b:"Canute Walters",loc:"WASH"},
+    {div:"3G",date:"2027-01-30",time:"12:00",a:"Canute Weeks",b:"Hydro",loc:"WASH"},
+    {div:"3G",date:"2027-02-13",time:"12:00",a:"Hydro",b:"Arapaho-Butler",loc:"SW"},
+    {div:"3G",date:"2027-02-13",time:"16:00",a:"Mountain View-Gotebo",b:"Hydro",loc:"WASH"}
+  ];
+  var RULES=["3rd Grade Rules","4th Grade Rules","5th Grade Rules","6th Grade Rules","League Policies"];
+  var FORMS=["Player Registration Form","Team Registration Form","Full Game Schedule (PDF)"];
+
+  /* ---------- helpers ---------- */
+  var $=function(id){return document.getElementById(id)};
+  var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function parts(d){var p=d.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+  function dayLabel(d){var x=parts(d);return DAYS[x.getDay()]+", "+MONTHS[x.getMonth()]+" "+x.getDate()}
+  function clock(t){var h=+t.slice(0,2),m=t.slice(3);return (h%12||12)+":"+m+" "+(h<12?"AM":"PM")}
+  function stamp(d,t,plus){var h=+t.slice(0,2)+(plus||0);return d.replace(/-/g,"")+"T"+(h<10?"0":"")+h+t.slice(3)+"00"}
+  function mapsUrl(a){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(a)}
+  function calUrl(g,l){
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(g.a+" vs "+g.b)+
+      "&dates="+stamp(g.date,g.time)+"/"+stamp(g.date,g.time,1)+"&ctz=America%2FChicago"+
+      "&location="+encodeURIComponent(l.addr?l.name+", "+l.addr:l.name);
+  }
+
+  /* ---------- state ---------- */
+  var state={div:"",team:""};
+  function save(){
+    try{localStorage.setItem("cybc2",JSON.stringify(state))}catch(e){}
+    try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(function(){return state})}catch(e){}
+  }
+
+  /* ---------- schedule picker ---------- */
+  var dSel=$("division"),tSel=$("team"),out=$("results");
+  function opt(v,t){var o=document.createElement("option");o.value=v;o.textContent=t;return o}
+  dSel.appendChild(opt("","Select grade"));
+  DIVISIONS.forEach(function(d){dSel.appendChild(opt(d.id,d.name))});
+  function fillTeams(){
+    tSel.innerHTML="";
+    var list=TEAMS[state.div];
+    if(!state.div){tSel.appendChild(opt("","Select team"));tSel.disabled=true;return}
+    if(!list){tSel.appendChild(opt("","Teams coming soon"));tSel.disabled=true;return}
+    tSel.disabled=false;
+    tSel.appendChild(opt("","Select team"));
+    list.forEach(function(t){tSel.appendChild(opt(t,t))});
+    if(list.indexOf(state.team)<0)state.team="";
+    tSel.value=state.team;
+  }
+  function render(){
+    dSel.value=state.div;fillTeams();
+    var list=TEAMS[state.div];
+    if(!state.div){out.innerHTML='<div class="soon"><span class="arrow">\u2191</span><b>Select your grade and team above</b> to see your schedule.</div>';return}
+    if(!list){out.innerHTML='<div class="soon"><b>Schedules for this division are being added.</b><br>Check Updates, or come back soon.</div>';return}
+    if(!state.team){out.innerHTML='<div class="soon"><span class="arrow">\u2191</span><b>Now select your team above</b> to see your games.</div>';return}
+    var games=GAMES.filter(function(g){return g.div===state.div&&(g.a===state.team||g.b===state.team)})
+      .sort(function(x,y){return (x.date+x.time).localeCompare(y.date+y.time)});
+    if(!games.length){out.innerHTML='<div class="soon"><b>No games loaded for '+esc(state.team)+' yet.</b><br>The full schedule is being added.</div>';return}
+    var html="",last="";
+    games.forEach(function(g,idx){
+      var l=LOC[g.loc];
+      if(g.date!==last){html+='<h3 class="day">'+dayLabel(g.date)+'</h3><div class="games">';last=g.date}
+      var dir=l.addr?'<a class="main" target="_blank" rel="noopener" href="'+mapsUrl(l.addr)+'">Directions</a>':'<a class="off" aria-disabled="true">Address soon</a>';
+      html+='<div class="game"><div class="time">'+clock(g.time)+'</div>'+
+        '<div><div class="vs">'+esc(g.a)+'<i>vs</i>'+esc(g.b)+'</div><div class="where">'+esc(l.name)+(l.addr?" \u00b7 "+esc(l.addr):"")+(l.tbc?" \u00b7 address being confirmed":"")+'</div></div>'+
+        '<div class="acts">'+dir+'<a target="_blank" rel="noopener" href="'+calUrl(g,l)+'">Add to calendar</a></div></div>';
+      if(idx===games.length-1||games[idx+1].date!==g.date)html+="</div>";
+    });
+    out.innerHTML=html;
+  }
+  dSel.addEventListener("change",function(){state.div=dSel.value;state.team="";save();render()});
+  tSel.addEventListener("change",function(){state.team=tSel.value;save();render()});
+
+  /* ---------- gyms, rules, forms ---------- */
+  var gl="";
+  Object.keys(LOC).forEach(function(k){
+    var l=LOC[k];
+    gl+='<article class="gym"><h3>'+esc(l.name)+'</h3>'+(l.note?'<p class="addr">'+esc(l.note)+'</p>':"")+
+      '<p class="addr">'+(l.addr?esc(l.addr)+(l.tbc?' <span class="chip">Being confirmed</span>':""):"Address coming soon")+'</p>'+
+      '<div class="acts">'+(l.addr?'<a class="main" target="_blank" rel="noopener" href="'+mapsUrl(l.addr)+'">Directions</a>':'<a class="off" aria-disabled="true">Directions soon</a>')+'</div></article>';
+  });
+  $("gymlist").innerHTML=gl;
+  function pdfButtons(id,names){$(id).innerHTML=names.map(function(n){return '<a class="btn btn-red pending" aria-disabled="true">'+esc(n)+'</a>'}).join("")}
+  pdfButtons("rulebtns",RULES);pdfButtons("formbtns",FORMS);
+
+  /* ---------- menu ---------- */
+  var burger=$("burger"),menu=$("menu");
+  burger.addEventListener("click",function(){var o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+  menu.addEventListener("click",function(e){if(e.target.tagName==="A"){menu.classList.remove("open");burger.setAttribute("aria-expanded","false")}});
+
+  /* ---------- boot ---------- */
+  function start(d){
+    var s=d&&d.div?d:null;
+    if(!s){try{s=JSON.parse(localStorage.getItem("cybc2")||"null")}catch(e){}}
+    if(s&&s.div&&DIVISIONS.some(function(x){return x.id===s.div})){state.div=s.div;state.team=s.team||""}
+    render();
+  }
+  if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+})();
+</script>
+<script>
+window.addEventListener("load",function(){setTimeout(function(){var h=document.getElementById("formhold"),p=document.getElementById("formph");if(h&&p&&h.querySelector("iframe"))p.hidden=true},1500)});
+</script>
+</body>
+</html>
