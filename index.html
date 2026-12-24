@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clinton Youth Basketball</title>
 <meta name="claude:search" content="One-page site for a youth basketball league in Clinton, Oklahoma. Visitors pick a grade division and team to see game dates, times, gyms and directions, then read updates, rules and FAQs. Bold red and black sports-news look with a black top bar, angled red hero and a sticky menu that jumps to sections. Also called a league schedule site or youth sports schedule page.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#DE1F26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CYBC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -81,6 +90,10 @@ section[id]{scroll-margin-top:92px}
 .btn:hover{background:#fff;color:#B50E15}
 .btn-solid{background:#fff;color:#B50E15}
 .btn-solid:hover{background:#121212;border-color:#121212;color:#fff}
+.btn small{display:block;font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.1em;margin-top:3px;opacity:.9}
+.btn-card{margin-top:14px;background:var(--red);border-color:var(--red);color:#fff;font-size:16px;padding:11px 22px}
+.btn-card:hover{background:#121212;border-color:#121212}
+.cta .howto{flex-basis:100%;margin:2px 0 0;font-family:var(--body);font-weight:500;font-size:16px;letter-spacing:0;line-height:1.45;color:#fff;max-width:62ch}
 .btn.pending{border-style:dashed;opacity:.8;cursor:not-allowed;pointer-events:none}
 @media (max-width:900px){.hero{padding-block:64px 72px}.hero::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.2}}
 
@@ -180,7 +193,7 @@ footer .brand span{font-size:21px}
 
 <div class="topbar" id="alertbar" role="status">
   <div class="wrap">
-    <div class="msg"><span class="tag">Sample alert</span><span>Urgent changes show in this bar, like "Saturday games moved to Washington Gym."</span></div>
+    <div class="msg"><span class="tag">Alerts</span><span>Urgent changes like moved games, gym closings and weather delays will show here. No alerts right now.</span></div>
     <span class="season">Clinton, OK · Winter League 2027</span>
   </div>
 </div>
@@ -223,19 +236,20 @@ footer .brand span{font-size:21px}
 
   <div class="cta">
     <div class="wrap">
-      <p>Schedule change? It shows up here first.</p>
-      <a class="btn" href="#updates">See updates</a>
+      <p>Download this to your phone as an App to check quick!</p>
+      <button type="button" class="btn" id="installbtn">Download</button>
+      <p class="howto" id="installhelp" hidden></p>
     </div>
   </div>
 
   <section class="sec" id="updates">
     <div class="wrap">
       <h2>Updates</h2>
-      <p class="sub">Newest first. Schedule changes, weather closings and reminders all land here. <span class="chip">Sample posts</span></p>
+      <p class="sub">Newest first. Schedule changes, weather closings and reminders all land here.</p>
       <div class="updates">
-        <article class="card"><span class="date">Sample · Dec 23</span><h3>Schedules are going up</h3><p>Pick your grade and team in the Schedules section to see every game, with the gym and directions.</p></article>
-        <article class="card"><span class="date">Sample · Dec 23</span><h3>Check here before you drive</h3><p>If a game moves or a gym closes, it shows in the black bar at the top of the page and in a post here.</p></article>
-        <article class="card"><span class="date">Sample · Dec 23</span><h3>Tournament Feb 20–21</h3><p>Brackets, times and gyms will be posted here as soon as the organizers publish them.</p></article>
+        <article class="card"><span class="date">Dec 18</span><h3>Schedules are live!</h3><p>Coaches have been given the schedules to announce to their teams. If you have any questions, get a hold of your coach.</p><a class="btn btn-card" href="#schedules">View Schedules</a></article>
+        <article class="card"><span class="date">Good to know</span><h3>Check here before you drive</h3><p>Coaches should be in touch with their teams to let them know about any changes, but we'll try to have those updates here to check as well.</p></article>
+        <article class="card"><span class="date">Feb 20–21</span><h3>Tournament</h3><p>Coaches will receive the information first, and this page will be updated quickly after.</p></article>
       </div>
     </div>
   </section>
@@ -249,13 +263,13 @@ footer .brand span{font-size:21px}
         <div><label for="team">Team</label><select id="team"></select></div>
       </div>
       <div id="results" aria-live="polite"></div>
-      <div class="tourney">Tournament · Feb 20–21<span>Times and gyms will be posted here once the organizers publish them.</span></div>
+      <div class="tourney">Tournament · Feb 20–21<span>Coaches will receive the information first. This page will be updated quickly after.</span></div>
     </div>
   </section>
 
   <section class="sec" id="gyms">
     <div class="wrap">
-      <h2>Gyms</h2>
+      <h2>Gyms - Directions</h2>
       <p class="sub">Tap Directions to open your phone's maps app.</p>
       <div class="gyms" id="gymlist"></div>
     </div>
@@ -264,7 +278,7 @@ footer .brand span{font-size:21px}
   <section class="sec redsec" id="rules">
     <div class="wrap">
       <h2>Rules</h2>
-      <p class="sub">Each button opens the official rules as a PDF in a new tab. <span class="chip">Links pending</span></p>
+      <p class="sub">Official rules for every grade will be posted here as PDFs. <span class="chip">Coming soon</span></p>
       <div class="btnrow" id="rulebtns"></div>
     </div>
   </section>
@@ -645,7 +659,7 @@ footer .brand span{font-size:21px}
       '<div class="acts">'+(l.addr?'<a class="main" target="_blank" rel="noopener" href="'+mapsUrl(l.addr)+'">Directions</a>':'<a class="off" aria-disabled="true">Directions soon</a>')+'</div></article>';
   });
   $("gymlist").innerHTML=gl;
-  function pdfButtons(id,names){$(id).innerHTML=names.map(function(n){return '<a class="btn btn-red pending" aria-disabled="true">'+esc(n)+'</a>'}).join("")}
+  function pdfButtons(id,names){$(id).innerHTML=names.map(function(n){return '<a class="btn btn-red pending" aria-disabled="true">'+esc(n)+'<small>Coming soon</small></a>'}).join("")}
   pdfButtons("rulebtns",RULES);pdfButtons("formbtns",FORMS);
 
   /* ---------- menu ---------- */
@@ -664,6 +678,25 @@ footer .brand span{font-size:21px}
 })();
 </script>
 <script>
+(function(){
+  var btn=document.getElementById("installbtn"),help=document.getElementById("installhelp"),band=btn&&btn.closest(".cta"),dp=null;
+  if(!btn)return;
+  var standalone=false;try{standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}catch(e){}
+  if(standalone){band.hidden=true;return}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+  window.addEventListener("appinstalled",function(){band.hidden=true});
+  var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var inapp=/FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua);
+  btn.addEventListener("click",function(){
+    if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
+    var t;
+    if(inapp)t="This browser can\u2019t install apps. Open this page in Safari (iPhone) or Chrome (Android), then tap Download again.";
+    else if(ios)t="On iPhone: tap the Share button (square with an arrow) at the bottom of Safari, then tap \u201cAdd to Home Screen.\u201d";
+    else t="Open your browser menu (\u22ee or \u2026) and choose \u201cInstall app\u201d or \u201cAdd to Home screen.\u201d";
+    help.textContent=t;help.hidden=false;
+  });
+  if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
+})();
 window.addEventListener("load",function(){setTimeout(function(){var h=document.getElementById("formhold"),p=document.getElementById("formph");if(h&&p&&h.querySelector("iframe"))p.hidden=true},1500)});
 </script>
 </body>
